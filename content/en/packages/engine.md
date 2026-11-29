@@ -86,6 +86,20 @@ TeXLive and no server.
   honours `tocdepth`; `comment`'s `\specialcomment` declares an environment;
   `xstring`'s `\IfInteger` and `\IfDecimal` pick one branch; and `-report-skipped`
   names the packages that had no `.sty` to load. (v0.290.0–v0.291.0)
+- **Running heads and feet.** `beamer`'s headline and footline, and any
+  `fancyhdr` or class head or foot, are typeset in the body's local state at
+  shipout, so a beamer theme's bars carry their text (section and subsection
+  names, author, title, frame number in Berlin, Dresden, shadow…) instead of
+  being blank; `\Acrobatmenu` prints its text. On the corpus 191 of 200 beamer
+  decks compile on both sides (81 change words) and 153 of 154 papers (16 change
+  words, `fancyhdr`'s default `\thepage` foot; no page-count change). Known
+  limits: per-page and end-of-document counters in heads
+  ([#973](https://github.com/go-tex/engine/issues/973)), an error in a head is
+  swallowed in strict mode ([#974](https://github.com/go-tex/engine/issues/974)),
+  navigation symbols and mini-frame dots are not drawn
+  ([#975](https://github.com/go-tex/engine/issues/975)), head text is about 1.2×
+  wider than tectonic's ([#976](https://github.com/go-tex/engine/issues/976)).
+  (v0.306.0)
 - **Classes and fonts.** `elsarticle`'s front matter (`\ead`, `\journal`,
   `\cortext`, `\fntext`, `\tnotetext`, `\address`, `\affiliation`, …) is placed by
   `\maketitle` instead of leaking into the body, and `acmart` titles are Linux
