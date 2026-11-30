@@ -164,8 +164,8 @@ Each stage is gated by an objective oracle.
 Alongside the page-fidelity score below, the engine's
 [command coverage]({{< relref "../coverage.md" >}}) counts how many TeX
 primitives, `latex.ltx` kernel commands and package commands it accepts, tests
-and holds to the reference engine (v0.305.0: 93.5% of kernel command use
-accepted, 8.1% conformant).
+and holds to the reference engine (v0.307.0: 93.5% of kernel command use
+accepted, 14.8% conformant).
 
 - a byte-exact **conformance ratchet** (`TestConformance`), TeX snippets checked
   byte-for-byte against real-TeX output; and
