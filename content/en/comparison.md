@@ -12,8 +12,7 @@ mean "no".
 
 The facts about go-tex come from [`go-tex/engine`](https://github.com/go-tex/engine)
 at its latest release. Its limits are stated in the same table, and the
-divergences from the reference sources are tracked in
-[go-tex/engine#700](https://github.com/go-tex/engine/issues/700).
+gaps it states are quoted from its README.
 
 {{< comparison >}}
 
@@ -30,7 +29,9 @@ its source, change the value if it moved, and set the date to that day.
 - **ReTeX** is a machine-learning model that turns images into LaTeX, judged by
   tectonic; it is not a typesetting engine, and it publishes no code, model or
   licence.
-- **LuaMetaTeX** and **TeXpresso** (a modified XeTeX for live preview) were
-  opened, but their pages give too little to fill the rows.
-- **pTeX**, **e-TeX**, **HiTeX**, **NTS**, **ExTeX** and **Patoline** were not
-  opened, so they are left out rather than filled with guesses.
+
+Every other project found is in the table. Where a source says nothing on a row
+the cell reads **unknown**. **ExTeX** is listed with mostly unknown cells: its
+primary site, extex.org, did not answer on 2026-12-18 (TLS error), so only
+secondary pages could be read. The HiTeX author's site answered 403 on the same
+day, so HiTeX rests on its CTAN page.

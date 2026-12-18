@@ -22,10 +22,10 @@ rows:
 groups:
   - id: reference
     title: "Reference engines"
-    projects: [pdftex, xetex, luatex]
+    projects: [knuthtex, etex, pdftex, xetex, luatex, luametatex, ptex, uptex, hitex, texpresso]
   - id: ports
     title: "Reimplementations and ports"
-    projects: [gotex, startex, tectonic, texrs, xymostex, texcraft, rustex]
+    projects: [gotex, startex, tectonic, texrs, xymostex, texcraft, rustex, nts, extex]
   - id: browser
     title: "TeX compiled or translated for the browser"
     projects: [swiftlatex, busytex, texlivejs, web2js, latexjs]
@@ -34,7 +34,7 @@ groups:
     projects: [katex, mathjax]
   - id: nontex
     title: "Typesetters that are not TeX"
-    projects: [sile, typst]
+    projects: [sile, typst, patoline]
 
 projects:
   pdftex:
@@ -83,12 +83,12 @@ projects:
     cells:
       language:   {v: "Go, no cgo", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
       licence:    {v: "BSD-3-Clause", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
-      approach:   {v: "A TeX engine written in Go, aimed at functional parity with a TeX distribution; whether it follows tex.web line by line is not stated in the README", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
-      latex:      {v: "Runs the real LaTeX classes. Gaps: TikZ/pgf behind GOTEX_PGF (in bring-up), biblatex citation commands undefined, no fontspec or XeTeX/LuaTeX engines, hyphenation with the embedded English patterns only; microtype commands are stubbed. Divergences are listed in go-tex/engine#700", s: "https://github.com/go-tex/engine/issues/700", d: "2026-12-18"}
+      approach:   {v: "A TeX engine in Go; the README calls it \"a faithful re-implementation of TeX\", gated by objective oracles, and cites tex.web sections", s: "https://github.com/go-tex/engine/blob/v0.334.6/README.md", d: "2026-12-18"}
+      latex:      {v: "Runs the real LaTeX classes. Gaps the README states: TikZ/pgf drawing is gated behind GOTEX_PGF (in bring-up); biblatex citation commands (\\textcite, \\parencite, ...) are undefined and its styles are not modelled; the XeTeX/LuaTeX Unicode engines and fontspec are not there; hyphenation uses the embedded US-English patterns only", s: "https://github.com/go-tex/engine/blob/v0.334.6/README.md", d: "2026-12-18"}
       output:     {v: "PDF and SVG", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
       fonts:      {v: "OpenType through go-opentype, with a built-in font; the README does not claim TFM", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
       wasm:       {v: "Builds for js/wasm and wasip1/wasm; the real classes run in the browser build", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
-      maintained: {v: "v0.334.6, 2026-12-18", s: "https://github.com/go-tex/engine/releases/latest", d: "2026-12-18"}
+      maintained: {v: "Latest release v0.334.6, 2026-12-18; last push 2026-12-18", s: "https://api.github.com/repos/go-tex/engine/releases/latest", d: "2026-12-18"}
       tests:      {v: "TeX snippets checked byte for byte against real TeX output; whole documents compared with tectonic over a 154-paper corpus; CI coverage floor 80%", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
   startex:
     name: star-tex
@@ -101,7 +101,7 @@ projects:
       output:     {v: "DVI (mirror README); pure-Go PDF generation added in v0.7.1, described as still shaky", s: "https://www.mail-archive.com/golang-nuts@googlegroups.com/msg54670.html", d: "2026-12-18"}
       fonts:      {v: "unknown (the README mentions TFM, PK tooling)", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
       wasm:       {v: "unknown", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
-      maintained: {v: "v0.7.1 announced 2025-04-12; the GitHub mirror was archived 2025-03-04", s: "https://www.mail-archive.com/golang-nuts@googlegroups.com/msg54670.html", d: "2026-12-18"}
+      maintained: {v: "v0.7.1 announced 2025-04-12 (upstream); the GitHub mirror is archived, last push 2024-11-15, no GitHub release", s: "https://api.github.com/repos/go-latex/star-tex", d: "2026-12-18"}
       tests:      {v: "A testdata directory; no suite described", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
   tectonic:
     name: Tectonic
@@ -114,7 +114,7 @@ projects:
       output:     {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
       wasm:       {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
-      maintained: {v: "Versioned crate releases 2026-07-27; a continuous pre-release 2026-07-31", s: "https://github.com/tectonic-typesetting/tectonic/releases", d: "2026-12-18"}
+      maintained: {v: "Latest release tectonic@0.17.0, 2026-07-27; last push 2026-08-01", s: "https://api.github.com/repos/tectonic-typesetting/tectonic/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
   texrs:
     name: tex-rs
@@ -127,7 +127,7 @@ projects:
       output:     {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
       wasm:       {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
-      maintained: {v: "Last push 2022-02-20", s: "https://api.github.com/repos/crlf0710/tex-rs", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2022-02-20", s: "https://api.github.com/repos/crlf0710/tex-rs", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
   xymostex:
     name: XymosTeX
@@ -140,20 +140,20 @@ projects:
       output:     {v: "DVI", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
       wasm:       {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
-      maintained: {v: "unknown (219 commits, no date shown)", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2026-03-19", s: "https://api.github.com/repos/Xymostech/XymosTeX", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
   texcraft:
     name: Texcraft
     url: https://github.com/jamespfennell/texcraft
     cells:
       language:   {v: "Rust", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
-      licence:    {v: "Apache-2.0 or MIT, at your option", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      licence:    {v: "The README says Apache-2.0 or MIT, at your option; the repository's LICENCE file holds only the MIT text, and GitHub reports no licence detected", s: "https://raw.githubusercontent.com/jamespfennell/texcraft/main/LICENCE", d: "2026-12-18"}
       approach:   {v: "A research project reimplementing TeX as a modular, LLVM-style framework of libraries; aims at output identical to Knuth's TeX; only a subset of commands implemented", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
       latex:      {v: "unknown (LaTeX is not mentioned)", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
       output:     {v: "No PDF or DVI output yet", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
       wasm:       {v: "Some websites compile a subset of the Rust code to WASM", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
-      maintained: {v: "unknown (no releases listed, 444 commits, no date shown)", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2026-09-25", s: "https://api.github.com/repos/jamespfennell/texcraft", d: "2026-12-18"}
       tests:      {v: "Diff tests (contributors write them)", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
   rustex:
     name: RusTeX
@@ -166,7 +166,7 @@ projects:
       output:     {v: "xhtml, not PDF", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
       wasm:       {v: "unknown", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
-      maintained: {v: "Archived 2025-10-16", s: "https://github.com/slatex/RusTeX", d: "2026-12-18"}
+      maintained: {v: "Archived; last push 2025-10-16; no GitHub release", s: "https://api.github.com/repos/slatex/RusTeX", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
 
   swiftlatex:
@@ -180,7 +180,7 @@ projects:
       output:     {v: "The repository includes dvipdfm.wasm next to the engines; the README text read does not name the output format", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
       fonts:      {v: "XeTeX: OpenType, files loaded into the engine's virtual filesystem", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
       wasm:       {v: "Yes: pdftex.wasm, xetex.wasm, dvipdfm.wasm", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
-      maintained: {v: "unknown (57 commits, no date shown)", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      maintained: {v: "Latest release v20022022, 2022-02-20; last push 2024-06-18", s: "https://api.github.com/repos/SwiftLaTeX/SwiftLaTeX/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
   busytex:
     name: BusyTeX
@@ -193,7 +193,7 @@ projects:
       output:     {v: "unknown", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
       wasm:       {v: "Yes: WASM32 target, browser example in the README", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
-      maintained: {v: "unknown (2071 commits, no release shown)", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      maintained: {v: "Last push 2026-11-01; the latest GitHub release is a build artefact tagged 2025-01-19", s: "https://api.github.com/repos/busytex/busytex/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
   texlivejs:
     name: texlive.js
@@ -206,7 +206,7 @@ projects:
       output:     {v: "unknown", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
       wasm:       {v: "Runs in the browser (JavaScript)", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
-      maintained: {v: "unknown (60 commits, no date shown)", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2017-01-24", s: "https://api.github.com/repos/manuels/texlive.js", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
   web2js:
     name: web2js (jsTeX)
@@ -219,7 +219,7 @@ projects:
       output:     {v: "unknown", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
       wasm:       {v: "Yes: designed to run TeX inside the browser", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
-      maintained: {v: "unknown (92 commits, no date shown)", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2021-09-10", s: "https://api.github.com/repos/kisonecat/web2js", d: "2026-12-18"}
       tests:      {v: "jsTeX passes the trip tests (make test)", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
   latexjs:
     name: LaTeX.js
@@ -232,7 +232,7 @@ projects:
       output:     {v: "HTML5 with CSS", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
       wasm:       {v: "JavaScript library and CLI (Node.js 22 or newer for the CLI)", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
-      maintained: {v: "Copyright line 2015-2026", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      maintained: {v: "Latest release v0.13.2, 2026-11-30; last push 2026-12-16", s: "https://api.github.com/repos/michael-brade/LaTeX.js/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
 
   katex:
@@ -246,7 +246,7 @@ projects:
       output:     {v: "HTML (render into a DOM element, or renderToString)", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
       wasm:       {v: "Runs in the browser, no dependencies", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
-      maintained: {v: "v0.19.1, 2026-10-23", s: "https://github.com/KaTeX/KaTeX/releases/latest", d: "2026-12-18"}
+      maintained: {v: "Latest release v0.19.1, 2026-10-23; last push 2026-12-17", s: "https://api.github.com/repos/KaTeX/KaTeX/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
   mathjax:
     name: MathJax
@@ -259,7 +259,7 @@ projects:
       output:     {v: "HTML in pages; SVG (the Node.js examples use output/svg)", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
       wasm:       {v: "Runs in browsers and in Node.js", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
-      maintained: {v: "unknown (no release shown; the example loads mathjax@4)", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      maintained: {v: "Latest release 4.1.3, 2026-07-03 (repository mathjax/MathJax); last push to MathJax-src 2026-12-17", s: "https://api.github.com/repos/mathjax/MathJax/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
 
   sile:
@@ -273,7 +273,7 @@ projects:
       output:     {v: "PDF", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
       wasm:       {v: "unknown", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
-      maintained: {v: "unknown (the README cites v0.15.14, no date)", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      maintained: {v: "Latest release v0.15.13, 2025-05-31; last push 2026-12-10", s: "https://api.github.com/repos/sile-typesetter/sile/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
   typst:
     name: Typst
@@ -286,5 +286,135 @@ projects:
       output:     {v: "PDF (typst compile)", s: "https://github.com/typst/typst", d: "2026-12-18"}
       fonts:      {v: "unknown", s: "https://github.com/typst/typst", d: "2026-12-18"}
       wasm:       {v: "unknown (README silent)", s: "https://github.com/typst/typst", d: "2026-12-18"}
-      maintained: {v: "v0.15.1, 2026-07-17", s: "https://github.com/typst/typst/releases/latest", d: "2026-12-18"}
+      maintained: {v: "Latest release v0.15.1, 2026-07-17; last push 2026-12-14", s: "https://api.github.com/repos/typst/typst/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/typst/typst", d: "2026-12-18"}
+  patoline:
+    name: Patoline
+    url: https://github.com/patoline/patoline
+    cells:
+      language:   {v: "OCaml (the README lists OCaml 4.03.0 to 4.07.1 as the dependency)", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      licence:    {v: "GPL-2.0", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      approach:   {v: "\"A modern digital typesetting system\"; its own markup, not TeX", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      latex:      {v: "No: the README does not state any LaTeX input", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      output:     {v: "PDF by default; other drivers such as SVG web pages or an OpenGL window", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      fonts:      {v: "unknown (the README does not describe them)", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      wasm:       {v: "unknown (SVG driver for web pages; no WebAssembly statement)", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2022-05-30", s: "https://api.github.com/repos/patoline/patoline", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/patoline/patoline", d: "2026-12-18"}
+  knuthtex:
+    name: "TeX (tex.web)"
+    url: https://ctan.org/pkg/tex
+    cells:
+      language:   {v: "WEB (Pascal and TeX literate source), translated to Pascal or C by tools such as web2c; the local tex.web header names no other language", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      licence:    {v: "Knuth License", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      approach:   {v: "The original: \"a typesetting system that incorporates a macro processor\", maintained by Donald E. Knuth; the reference that other engines are checked against", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      latex:      {v: "unknown (the CTAN page does not mention LaTeX; LaTeX is a macro package that runs on it)", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      output:     {v: "DVI (the CTAN page does not state it)", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      maintained: {v: "3.141592653, 2021-02-05", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+      tests:      {v: "unknown (the page does not mention trip or other tests)", s: "https://ctan.org/pkg/tex", d: "2026-12-18"}
+  etex:
+    name: e-TeX
+    url: https://ctan.org/pkg/etex
+    cells:
+      language:   {v: "unknown (the page names no implementation language; its development source is the TeX Live source repository)", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      licence:    {v: "Knuth License", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      approach:   {v: "\"An extended version of TeX (capable of running as if it were unmodified TeX)\", from the NTS project", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      latex:      {v: "Yes: \"specified by the LaTeX team as the base engine for LaTeX2e\"", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      output:     {v: "DVI: the etex program in most distributions is pdfTeX running in DVI mode", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+      maintained: {v: "Maintained by the TeX Live Team; last change under texk/web2c/etexdir in the TeX Live source repository 2026-03-01; the page states no release date", s: "https://api.github.com/repos/TeX-Live/texlive-source/commits?path=texk/web2c/etexdir&per_page=1", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://ctan.org/pkg/etex", d: "2026-12-18"}
+  luametatex:
+    name: LuaMetaTeX
+    url: https://github.com/contextgarden/luametatex
+    cells:
+      language:   {v: "C (the source tree has CMake files and a source directory; GitHub shows no language breakdown); Lua 5.4+ for scripting", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+      licence:    {v: "unknown (no licence file in the repository root listing; GitHub detects none)", s: "https://api.github.com/repos/contextgarden/luametatex/contents", d: "2026-12-18"}
+      approach:   {v: "\"A follow up on the LuaTeX project\", part of the ConTeXt distribution, staying close to LuaTeX, pdfTeX, eTeX and TeX; no external library dependencies", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+      latex:      {v: "unknown (the README does not mention LaTeX; it is the ConTeXt engine)", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+      output:     {v: "No built-in backend (README); output goes through Lua", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+      fonts:      {v: "Font handling is mostly delegated to Lua (README)", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+      maintained: {v: "Latest tag v.2.11.09 (tag date not read); last commit on main 2026-08-23", s: "https://api.github.com/repos/contextgarden/luametatex/tags", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/contextgarden/luametatex", d: "2026-12-18"}
+  ptex:
+    name: pTeX
+    url: https://ctan.org/pkg/ptex
+    cells:
+      language:   {v: "unknown (the page names no implementation language)", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      licence:    {v: "3-clause BSD", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      approach:   {v: "\"A TeX system for publishing in Japanese\": adds vertical writing and other Japanese typesetting features", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      latex:      {v: "unknown (the page does not mention LaTeX)", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      output:     {v: "unknown (the page does not state it)", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+      maintained: {v: "Japanese TeX Development Community; last change under texk/web2c/ptexdir in the TeX Live source repository 2025-08-10; the page states no release date", s: "https://api.github.com/repos/TeX-Live/texlive-source/commits?path=texk/web2c/ptexdir&per_page=1", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://ctan.org/pkg/ptex", d: "2026-12-18"}
+  uptex:
+    name: upTeX
+    url: https://ctan.org/pkg/uptex
+    cells:
+      language:   {v: "unknown (an extension of pTeX; the page names no language)", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      licence:    {v: "\"Free license not otherwise listed\" (CTAN)", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      approach:   {v: "\"An extension of pTeX, using UTF-8 input and producing UTF-8 output\"", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      latex:      {v: "Can process original LaTeX with \\inputenc{utf8} and babel by switching its \\kcatcode tables (CTAN)", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      output:     {v: "UTF-8 text output (CTAN); the page does not name a page-description format", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+      maintained: {v: "Maintainer Takuji Tanaka; last change under texk/web2c/uptexdir in the TeX Live source repository 2026-05-09; the page states no release date", s: "https://api.github.com/repos/TeX-Live/texlive-source/commits?path=texk/web2c/uptexdir&per_page=1", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://ctan.org/pkg/uptex", d: "2026-12-18"}
+  hitex:
+    name: HiTeX (HINT)
+    url: https://ctan.org/pkg/hint
+    cells:
+      language:   {v: "unknown (the page names no language; its source lives under texk/web2c in the TeX Live tree)", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      licence:    {v: "X11 License", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      approach:   {v: "\"An extension of TeX which generates HINT output\", by Martin Ruckert, leveraging TeX's ability to format for nearly arbitrary \\hsize and \\vsize", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      latex:      {v: "unknown (the page does not mention LaTeX)", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      output:     {v: "HINT, \"an alternative to the DVI and PDF formats\" for on-screen reading", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      wasm:       {v: "unknown (the author's site hint.userweb.mwn.de answered 403 to the reader)", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+      maintained: {v: "Maintainer Martin Ruckert; last change under texk/web2c/hitexdir in the TeX Live source repository 2026-12-12; the page states no release date", s: "https://api.github.com/repos/TeX-Live/texlive-source/commits?path=texk/web2c/hitexdir&per_page=1", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://ctan.org/pkg/hint", d: "2026-12-18"}
+  texpresso:
+    name: TeXpresso
+    url: https://github.com/let-def/texpresso
+    cells:
+      language:   {v: "C (GitHub's main language); the README names no implementation language", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      licence:    {v: "MIT", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      approach:   {v: "Live rendering and error reporting for LaTeX while editing; uses \"a custom version of the XeTeX engine\" and MuPDF for display", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      latex:      {v: "Yes: it renders LaTeX documents (the README's scope statement is general)", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      output:     {v: "PDF, shown through MuPDF in an SDL viewer", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+      maintained: {v: "\"Still in an early development phase\" (README); no GitHub release; last push 2026-11-01", s: "https://api.github.com/repos/let-def/texpresso", d: "2026-12-18"}
+      tests:      {v: "A CI badge \"CI TeXpresso Build & Test\" and a test directory; no strategy described", s: "https://github.com/let-def/texpresso", d: "2026-12-18"}
+  nts:
+    name: NTS
+    url: https://github.com/tex-other/nts
+    cells:
+      language:   {v: "Java", s: "https://en.wikipedia.org/wiki/New_Typesetting_System", d: "2026-12-18"}
+      licence:    {v: "unknown (CTAN: \"Free license not otherwise listed\"; the GitHub copy states none)", s: "https://ctan.org/pkg/nts", d: "2026-12-18"}
+      approach:   {v: "A discontinued reimplementation of TeX in Java, begun under DANTE e.V. in 1992; CTAN carries \"1.00-beta\"", s: "https://en.wikipedia.org/wiki/New_Typesetting_System", d: "2026-12-18"}
+      latex:      {v: "unknown (neither CTAN nor Wikipedia says)", s: "https://ctan.org/pkg/nts", d: "2026-12-18"}
+      output:     {v: "DVI; no PDF output (Wikipedia)", s: "https://en.wikipedia.org/wiki/New_Typesetting_System", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://ctan.org/pkg/nts", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://ctan.org/pkg/nts", d: "2026-12-18"}
+      maintained: {v: "Discontinued (Wikipedia); alpha software released 2000; CTAN copyright 2001 DANTE e.V.", s: "https://en.wikipedia.org/wiki/New_Typesetting_System", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://ctan.org/pkg/nts", d: "2026-12-18"}
+  extex:
+    name: ExTeX
+    url: https://www.extex.org/
+    cells:
+      language:   {v: "Java (the developer's guide asks for Java 1.4.2 or later and builds with Ant, per a search snippet; the guide itself did not load)", s: "https://www.extex.org/documentation/man/extex-developers.pdf", d: "2026-12-18"}
+      licence:    {v: "unknown (extex.org did not answer the reader: TLS error)", s: "https://www.extex.org/", d: "2026-12-18"}
+      approach:   {v: "A TeX reimplementation in Java begun in December 2002 on the basis of NTS, meant to merge in e-TeX, pdfTeX and Omega; Wikipedia says it never left pre-alpha, tagged citation needed", s: "https://en.wikipedia.org/wiki/New_Typesetting_System", d: "2026-12-18"}
+      latex:      {v: "unknown (extex.org did not answer the reader)", s: "https://www.extex.org/", d: "2026-12-18"}
+      output:     {v: "unknown (extex.org did not answer the reader)", s: "https://www.extex.org/", d: "2026-12-18"}
+      fonts:      {v: "unknown (extex.org did not answer the reader)", s: "https://www.extex.org/", d: "2026-12-18"}
+      wasm:       {v: "unknown (extex.org did not answer the reader)", s: "https://www.extex.org/", d: "2026-12-18"}
+      maintained: {v: "unknown (the documents found date from the early to mid 2000s)", s: "https://www.extex.org/", d: "2026-12-18"}
+      tests:      {v: "unknown (extex.org did not answer the reader)", s: "https://www.extex.org/", d: "2026-12-18"}
