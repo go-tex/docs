@@ -26,6 +26,9 @@ groups:
   - id: ports
     title: "Reimplementations and ports"
     projects: [gotex, startex, tectonic, texrs, xymostex, texcraft, rustex, nts, extex]
+  - id: converters
+    title: "LaTeX converters (not TeX engines)"
+    projects: [rtex]
   - id: browser
     title: "TeX compiled or translated for the browser"
     projects: [swiftlatex, busytex, texlivejs, web2js, latexjs]
@@ -288,6 +291,19 @@ projects:
       wasm:       {v: "unknown (README silent)", s: "https://github.com/typst/typst", d: "2026-12-18"}
       maintained: {v: "Latest release v0.15.1, 2026-07-17; last push 2026-12-14", s: "https://api.github.com/repos/typst/typst/releases/latest", d: "2026-12-18"}
       tests:      {v: "unknown", s: "https://github.com/typst/typst", d: "2026-12-18"}
+  rtex:
+    name: rtex
+    url: https://github.com/yingkitw/rtex
+    cells:
+      language:   {v: "Rust (edition 2024, Rust 1.90+)", s: "https://github.com/yingkitw/rtex/blob/main/README.md#L4-L5", d: "2026-12-18"}
+      licence:    {v: "Apache-2.0 (the README points at Cargo.toml)", s: "https://github.com/yingkitw/rtex/blob/main/README.md#L300", d: "2026-12-18"}
+      approach:   {v: "\"A native TeX-to-document converter\": a built-in parser builds one AST that is written out in several formats; the README says \"rtex is not a full TeX engine\". Macros are expanded textually before parsing (src/macros.rs)", s: "https://github.com/yingkitw/rtex/blob/main/README.md#L14-L43", d: "2026-12-18"}
+      latex:      {v: "Common LaTeX only (README: \"450+ LaTeX commands\"); TikZ and exotic packages \"may still need TeX Live\"; raw TeX \\catcode, glue and boxes: \"Primitives are not wired to layout\"", s: "https://github.com/yingkitw/rtex/blob/main/docs/KNOWN_LIMITATIONS.md#L18", d: "2026-12-18"}
+      output:     {v: "PDF (default), HTML, DOCX, EPUB", s: "https://github.com/yingkitw/rtex/blob/main/README.md#L49", d: "2026-12-18"}
+      fonts:      {v: "unknown (the README does not name the fonts)", s: "https://github.com/yingkitw/rtex/blob/main/README.md", d: "2026-12-18"}
+      wasm:       {v: "Yes: \"compile to WASM for browser preview\"", s: "https://github.com/yingkitw/rtex/blob/main/README.md#L41", d: "2026-12-18"}
+      maintained: {v: "No GitHub release; last push 2026-12-12", s: "https://api.github.com/repos/yingkitw/rtex", d: "2026-12-18"}
+      tests:      {v: "827 passing tests (608 unit, 218 integration, 1 doc test), per the README", s: "https://github.com/yingkitw/rtex/blob/main/README.md#L276", d: "2026-12-18"}
   patoline:
     name: Patoline
     url: https://github.com/patoline/patoline
