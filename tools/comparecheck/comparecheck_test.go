@@ -96,6 +96,9 @@ func problems(f file, today time.Time) []string {
 			if strings.TrimSpace(c.V) == "" {
 				out = append(out, id+"."+key+": empty value")
 			}
+			if strings.EqualFold(strings.TrimSpace(c.V), "unknown") {
+				out = append(out, id+"."+key+": bare \"unknown\" without a reason")
+			}
 			if u, err := url.Parse(c.S); err != nil || u.Scheme != "https" || u.Host == "" {
 				out = append(out, id+"."+key+": source is missing or not an https URL")
 			}
@@ -145,6 +148,8 @@ projects:
 		{"bad date", `{v: x, s: "https://example.org/", d: "02/01/2026"}`, true},
 		{"future date", `{v: x, s: "https://example.org/", d: "2999-01-01"}`, true},
 		{"empty value", `{v: "", s: "https://example.org/", d: "2026-01-02"}`, true},
+		{"bare unknown", `{v: unknown, s: "https://example.org/", d: "2026-01-02"}`, true},
+		{"unknown with reason", `{v: "unknown (the page is silent)", s: "https://example.org/", d: "2026-01-02"}`, false},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
