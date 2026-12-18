@@ -1,0 +1,290 @@
+# The comparison table of go-tex with the other TeX and typesetting projects.
+#
+# ONE data file, rendered by the `comparison` shortcode and checked by
+# tools/comparecheck (run in CI). Every cell is
+#     v: the statement        s: the page it was read on (https)        d: the day it was read (YYYY-MM-DD)
+# A cell without s or d fails the docs build, and so does a missing row.
+# "unknown" is a legal value: it means the source named in s was opened and is
+# silent on that row. It never means "no" — to claim a negative, quote the page.
+# To refresh a cell: re-open s, change v if it moved, set d to today.
+
+rows:
+  - {key: language,   label: "Language"}
+  - {key: licence,    label: "Licence"}
+  - {key: approach,   label: "Approach"}
+  - {key: latex,      label: "Runs LaTeX"}
+  - {key: output,     label: "Output"}
+  - {key: fonts,      label: "Fonts"}
+  - {key: wasm,       label: "Browser / WASM"}
+  - {key: maintained, label: "Maintained (latest release or activity)"}
+  - {key: tests,      label: "Test strategy"}
+
+groups:
+  - id: reference
+    title: "Reference engines"
+    projects: [pdftex, xetex, luatex]
+  - id: ports
+    title: "Reimplementations and ports"
+    projects: [gotex, startex, tectonic, texrs, xymostex, texcraft, rustex]
+  - id: browser
+    title: "TeX compiled or translated for the browser"
+    projects: [swiftlatex, busytex, texlivejs, web2js, latexjs]
+  - id: math
+    title: "Math only"
+    projects: [katex, mathjax]
+  - id: nontex
+    title: "Typesetters that are not TeX"
+    projects: [sile, typst]
+
+projects:
+  pdftex:
+    name: pdfTeX
+    url: https://en.wikipedia.org/wiki/PdfTeX
+    cells:
+      language:   {v: "unknown", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      licence:    {v: "GNU General Public License", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      approach:   {v: "An extension of Knuth's TeX", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      latex:      {v: "Yes: the default engine of most modern LaTeX and ConTeXt distributions", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      output:     {v: "PDF directly; DVI also possible", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      maintained: {v: "1.40.29, 2026-03-03", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://en.wikipedia.org/wiki/PdfTeX", d: "2026-12-18"}
+  xetex:
+    name: XeTeX
+    url: https://en.wikipedia.org/wiki/XeTeX
+    cells:
+      language:   {v: "unknown", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      licence:    {v: "X11 free software licence (the infobox says MIT)", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      approach:   {v: "A TeX engine with Unicode input (UTF-8 by default)", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      latex:      {v: "unknown", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      output:     {v: "xdv, converted to PDF by a driver (xdvipdfmx by default)", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      fonts:      {v: "Any installed font without TeX metrics; OpenType, AAT and Graphite features", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      maintained: {v: "0.999997, 2025-03-07 (the article may lag)", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://en.wikipedia.org/wiki/XeTeX", d: "2026-12-18"}
+  luatex:
+    name: LuaTeX
+    url: https://www.luatex.org/
+    cells:
+      language:   {v: "unknown", s: "https://www.luatex.org/", d: "2026-12-18"}
+      licence:    {v: "unknown", s: "https://www.luatex.org/", d: "2026-12-18"}
+      approach:   {v: "An extended version of pdfTeX with Lua as an embedded scripting language", s: "https://www.luatex.org/", d: "2026-12-18"}
+      latex:      {v: "unknown", s: "https://www.luatex.org/", d: "2026-12-18"}
+      output:     {v: "unknown", s: "https://www.luatex.org/", d: "2026-12-18"}
+      fonts:      {v: "OpenType (Latin Modern and TeX Gyre collections are named as usable)", s: "https://www.luatex.org/", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://www.luatex.org/", d: "2026-12-18"}
+      maintained: {v: "The page's latest item: 1.00, September 2016 (the page is not current)", s: "https://www.luatex.org/", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://www.luatex.org/", d: "2026-12-18"}
+
+  gotex:
+    name: go-tex
+    url: https://github.com/go-tex/engine
+    cells:
+      language:   {v: "Go, no cgo", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+      licence:    {v: "BSD-3-Clause", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+      approach:   {v: "A TeX engine written in Go, aimed at functional parity with a TeX distribution; whether it follows tex.web line by line is not stated in the README", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+      latex:      {v: "Runs the real LaTeX classes. Gaps: TikZ/pgf behind GOTEX_PGF (in bring-up), biblatex citation commands undefined, no fontspec or XeTeX/LuaTeX engines, hyphenation with the embedded English patterns only; microtype commands are stubbed. Divergences are listed in go-tex/engine#700", s: "https://github.com/go-tex/engine/issues/700", d: "2026-12-18"}
+      output:     {v: "PDF and SVG", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+      fonts:      {v: "OpenType through go-opentype, with a built-in font; the README does not claim TFM", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+      wasm:       {v: "Builds for js/wasm and wasip1/wasm; the real classes run in the browser build", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+      maintained: {v: "v0.334.6, 2026-12-18", s: "https://github.com/go-tex/engine/releases/latest", d: "2026-12-18"}
+      tests:      {v: "TeX snippets checked byte for byte against real TeX output; whole documents compared with tectonic over a 154-paper corpus; CI coverage floor 80%", s: "https://github.com/go-tex/engine", d: "2026-12-18"}
+  startex:
+    name: star-tex
+    url: https://github.com/go-latex/star-tex
+    cells:
+      language:   {v: "Go (built upon modernc.org/knuth)", s: "https://www.mail-archive.com/golang-nuts@googlegroups.com/msg54670.html", d: "2026-12-18"}
+      licence:    {v: "BSD-3-Clause (GitHub mirror)", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
+      approach:   {v: "A TeX engine in Go; the GitHub mirror is archived, upstream is git.sr.ht/~sbinet/star-tex", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
+      latex:      {v: "Not yet: the v0.7.1 announcement names LaTeX support as the next work", s: "https://www.mail-archive.com/golang-nuts@googlegroups.com/msg54670.html", d: "2026-12-18"}
+      output:     {v: "DVI (mirror README); pure-Go PDF generation added in v0.7.1, described as still shaky", s: "https://www.mail-archive.com/golang-nuts@googlegroups.com/msg54670.html", d: "2026-12-18"}
+      fonts:      {v: "unknown (the README mentions TFM, PK tooling)", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
+      maintained: {v: "v0.7.1 announced 2025-04-12; the GitHub mirror was archived 2025-03-04", s: "https://www.mail-archive.com/golang-nuts@googlegroups.com/msg54670.html", d: "2026-12-18"}
+      tests:      {v: "A testdata directory; no suite described", s: "https://github.com/go-latex/star-tex", d: "2026-12-18"}
+  tectonic:
+    name: Tectonic
+    url: https://github.com/tectonic-typesetting/tectonic
+    cells:
+      language:   {v: "C and Rust (GitHub's main language is C; topic rust)", s: "https://github.com/tectonic-typesetting/tectonic", d: "2026-12-18"}
+      licence:    {v: "MIT; derived elements carry other open-source licences", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/LICENSE", d: "2026-12-18"}
+      approach:   {v: "Much of the core is derived from XeTeX, powered by XeTeX and TeX Live", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
+      latex:      {v: "Yes (described as a TeX/LaTeX engine)", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
+      output:     {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
+      maintained: {v: "Versioned crate releases 2026-07-27; a continuous pre-release 2026-07-31", s: "https://github.com/tectonic-typesetting/tectonic/releases", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://raw.githubusercontent.com/tectonic-typesetting/tectonic/master/README.md", d: "2026-12-18"}
+  texrs:
+    name: tex-rs
+    url: https://github.com/crlf0710/tex-rs
+    cells:
+      language:   {v: "Rust", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      licence:    {v: "Apache-2.0 and MIT (GitHub About)", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      approach:   {v: "A port of TeX82 to Rust (WIP)", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      latex:      {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      output:     {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+      maintained: {v: "Last push 2022-02-20", s: "https://api.github.com/repos/crlf0710/tex-rs", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/crlf0710/tex-rs", d: "2026-12-18"}
+  xymostex:
+    name: XymosTeX
+    url: https://github.com/Xymostech/XymosTeX
+    cells:
+      language:   {v: "Rust", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      licence:    {v: "MIT", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      approach:   {v: "A re-implementation of TeX in Rust; reached Turing completeness, paragraph and page breaking are listed as next work", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      latex:      {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      output:     {v: "DVI", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      maintained: {v: "unknown (219 commits, no date shown)", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/Xymostech/XymosTeX", d: "2026-12-18"}
+  texcraft:
+    name: Texcraft
+    url: https://github.com/jamespfennell/texcraft
+    cells:
+      language:   {v: "Rust", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      licence:    {v: "Apache-2.0 or MIT, at your option", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      approach:   {v: "A research project reimplementing TeX as a modular, LLVM-style framework of libraries; aims at output identical to Knuth's TeX; only a subset of commands implemented", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      latex:      {v: "unknown (LaTeX is not mentioned)", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      output:     {v: "No PDF or DVI output yet", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      wasm:       {v: "Some websites compile a subset of the Rust code to WASM", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      maintained: {v: "unknown (no releases listed, 444 commits, no date shown)", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+      tests:      {v: "Diff tests (contributors write them)", s: "https://github.com/jamespfennell/texcraft", d: "2026-12-18"}
+  rustex:
+    name: RusTeX
+    url: https://github.com/slatex/RusTeX
+    cells:
+      language:   {v: "Rust", s: "https://github.com/slatex/RusTeX", d: "2026-12-18"}
+      licence:    {v: "unknown (none shown)", s: "https://github.com/slatex/RusTeX", d: "2026-12-18"}
+      approach:   {v: "A somewhat experimental TeX engine in Rust used to convert LaTeX to xhtml; deprecated in favour of github.com/FlexiFormal/RusTeX", s: "https://github.com/slatex/RusTeX", d: "2026-12-18"}
+      latex:      {v: "Processes latex.ltx first; support for arbitrary classes is not stated", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
+      output:     {v: "xhtml, not PDF", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
+      maintained: {v: "Archived 2025-10-16", s: "https://github.com/slatex/RusTeX", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://raw.githubusercontent.com/slatex/RusTeX/master/README.md", d: "2026-12-18"}
+
+  swiftlatex:
+    name: SwiftLaTeX
+    url: https://github.com/SwiftLaTeX/SwiftLaTeX
+    cells:
+      language:   {v: "unknown (engines compiled with Emscripten)", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      licence:    {v: "AGPL-3.0", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      approach:   {v: "PdfTeX and XeTeX compiled to WebAssembly, with an optional WYSIWYG editor (work in progress)", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      latex:      {v: "Yes (LaTeX engines in the browser); required files come from CTAN or a mirror", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      output:     {v: "The repository includes dvipdfm.wasm next to the engines; the README text read does not name the output format", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      fonts:      {v: "XeTeX: OpenType, files loaded into the engine's virtual filesystem", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      wasm:       {v: "Yes: pdftex.wasm, xetex.wasm, dvipdfm.wasm", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      maintained: {v: "unknown (57 commits, no date shown)", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/SwiftLaTeX/SwiftLaTeX", d: "2026-12-18"}
+  busytex:
+    name: BusyTeX
+    url: https://github.com/busytex/busytex
+    cells:
+      language:   {v: "TeX Live programs (C) built with Emscripten", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      licence:    {v: "MIT for the repository's code; the binaries fall under the TeX Live licences", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      approach:   {v: "TeX Live 2023 programs in one static binary for x86_64-linux and WASM", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      latex:      {v: "Engines: xetex, pdftex, luahbtex, plus bibtex8, xdvipdfmx, makeindex", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      output:     {v: "unknown", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      wasm:       {v: "Yes: WASM32 target, browser example in the README", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      maintained: {v: "unknown (2071 commits, no release shown)", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/busytex/busytex", d: "2026-12-18"}
+  texlivejs:
+    name: texlive.js
+    url: https://github.com/manuels/texlive.js
+    cells:
+      language:   {v: "JavaScript (a port of TeX Live 2016)", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      licence:    {v: "GPL-2.0", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      approach:   {v: "TeX Live 2016 ported to JavaScript", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      latex:      {v: "\"Compiling LaTeX (TeX live) in your browser\"", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      output:     {v: "unknown", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      wasm:       {v: "Runs in the browser (JavaScript)", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      maintained: {v: "unknown (60 commits, no date shown)", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/manuels/texlive.js", d: "2026-12-18"}
+  web2js:
+    name: web2js (jsTeX)
+    url: https://github.com/kisonecat/web2js
+    cells:
+      language:   {v: "JavaScript; a Pascal compiler targeting WebAssembly", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      licence:    {v: "unknown (links a LICENSE.md not read)", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      approach:   {v: "A Pascal-to-WebAssembly compiler built to compile tex.web; jsTeX embeds JavaScript instead of Lua", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      latex:      {v: "The README's example runs a \\documentclass[12pt]{article} file with node", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      output:     {v: "unknown", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      wasm:       {v: "Yes: designed to run TeX inside the browser", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      maintained: {v: "unknown (92 commits, no date shown)", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+      tests:      {v: "jsTeX passes the trip tests (make test)", s: "https://github.com/kisonecat/web2js", d: "2026-12-18"}
+  latexjs:
+    name: LaTeX.js
+    url: https://github.com/michael-brade/LaTeX.js
+    cells:
+      language:   {v: "TypeScript, PEG parser generated by peggy", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      licence:    {v: "MIT", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      approach:   {v: "A LaTeX to HTML5 translator, not a TeX engine", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      latex:      {v: "unknown (aims at LaTeX compatibility; loading .cls and .sty files is not stated)", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      output:     {v: "HTML5 with CSS", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      wasm:       {v: "JavaScript library and CLI (Node.js 22 or newer for the CLI)", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      maintained: {v: "Copyright line 2015-2026", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/michael-brade/LaTeX.js", d: "2026-12-18"}
+
+  katex:
+    name: KaTeX
+    url: https://github.com/KaTeX/KaTeX
+    cells:
+      language:   {v: "JavaScript", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      licence:    {v: "MIT", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      approach:   {v: "A JavaScript library for TeX math rendering on the web; math only", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      latex:      {v: "No: math only, no documents", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      output:     {v: "HTML (render into a DOM element, or renderToString)", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      wasm:       {v: "Runs in the browser, no dependencies", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+      maintained: {v: "v0.19.1, 2026-10-23", s: "https://github.com/KaTeX/KaTeX/releases/latest", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/KaTeX/KaTeX", d: "2026-12-18"}
+  mathjax:
+    name: MathJax
+    url: https://github.com/mathjax/MathJax-src
+    cells:
+      language:   {v: "TypeScript", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      licence:    {v: "Apache-2.0", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      approach:   {v: "A JavaScript display engine for LaTeX, MathML and AsciiMath notation; math only", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      latex:      {v: "No: math notation only, no documents", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      output:     {v: "HTML in pages; SVG (the Node.js examples use output/svg)", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      wasm:       {v: "Runs in browsers and in Node.js", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      maintained: {v: "unknown (no release shown; the example loads mathjax@4)", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/mathjax/MathJax-src", d: "2026-12-18"}
+
+  sile:
+    name: SILE
+    url: https://github.com/sile-typesetter/sile
+    cells:
+      language:   {v: "Lua; since v0.15.0 the CLI is a Rust binary with a built-in Lua VM", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      licence:    {v: "MIT", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      approach:   {v: "A new typesetting engine written from the ground up, not a derivative of the TeX family; it borrows some TeX concepts and algorithms", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      latex:      {v: "No: its own .sil markup, or XML", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      output:     {v: "PDF", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      wasm:       {v: "unknown", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      maintained: {v: "unknown (the README cites v0.15.14, no date)", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/sile-typesetter/sile", d: "2026-12-18"}
+  typst:
+    name: Typst
+    url: https://github.com/typst/typst
+    cells:
+      language:   {v: "Rust (compiler)", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      licence:    {v: "Apache-2.0", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      approach:   {v: "A new markup-based typesetting system, positioned as an alternative to LaTeX; it does not claim TeX compatibility", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      latex:      {v: "No: its own markup", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      output:     {v: "PDF (typst compile)", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      fonts:      {v: "unknown", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      wasm:       {v: "unknown (README silent)", s: "https://github.com/typst/typst", d: "2026-12-18"}
+      maintained: {v: "v0.15.1, 2026-07-17", s: "https://github.com/typst/typst/releases/latest", d: "2026-12-18"}
+      tests:      {v: "unknown", s: "https://github.com/typst/typst", d: "2026-12-18"}

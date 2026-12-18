@@ -40,6 +40,15 @@ jobs:
           # The whole history: each page's date comes from git.
           fetch-depth: 0
 
+      - uses: actions/setup-go@v6
+        with:
+          go-version: '1.27.3'
+
+      # The comparison table (data/comparison.yaml): every cell needs a source
+      # and a date, every project every row.
+      - name: Check the comparison data
+        run: go -C tools/comparecheck test -count=1 ./...
+
       - name: Install Hugo ${{ env.HUGO_VERSION }}
         run: |
           curl -fsSL -o /tmp/hugo.tar.gz \

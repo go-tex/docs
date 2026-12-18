@@ -1,0 +1,30 @@
+{{- /* Renders data/comparison.yaml: one table per group, projects as columns.
+       Every cell links its source and shows the day it was read. */ -}}
+{{- $d := hugo.Data.comparison -}}
+{{- range $g := $d.groups }}
+<h2 id="{{ $g.id }}">{{ $g.title }}</h2>
+<div class="hx-overflow-x-auto">
+<table>
+  <thead>
+    <tr>
+      <th></th>
+      {{- range $g.projects }}
+      {{- $p := index $d.projects . }}
+      <th><a href="{{ $p.url }}">{{ $p.name }}</a></th>
+      {{- end }}
+    </tr>
+  </thead>
+  <tbody>
+    {{- range $r := $d.rows }}
+    <tr>
+      <th scope="row">{{ $r.label }}</th>
+      {{- range $g.projects }}
+      {{- $c := index (index $d.projects .).cells $r.key }}
+      <td>{{ $c.v }} <small><a href="{{ $c.s }}">source</a>, {{ $c.d }}</small></td>
+      {{- end }}
+    </tr>
+    {{- end }}
+  </tbody>
+</table>
+</div>
+{{- end }}
