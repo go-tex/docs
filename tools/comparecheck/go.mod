@@ -1,5 +1,5 @@
 module github.com/go-tex/docs/tools/comparecheck
 
-go 1.27.4
+go 1.27.3
 
 require gopkg.in/yaml.v3 v3.0.1
