@@ -40,7 +40,7 @@ jobs:
           # The whole history: each page's date comes from git.
           fetch-depth: 0
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           # One toolchain source for both jobs: the module that needs the newest Go.
           go-version-file: tools/pagespublish/go.mod
@@ -156,7 +156,7 @@ jobs:
           name: site
           path: site
 
-      - uses: actions/setup-go@v6
+      - uses: actions/setup-go@v7
         with:
           go-version-file: src/tools/pagespublish/go.mod
 
