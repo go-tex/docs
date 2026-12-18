@@ -50,6 +50,15 @@ jobs:
       - name: Check the comparison data
         run: go -C tools/comparecheck test -count=1 ./...
 
+      # The deploy job runs these two tools only on main, after gh-pages is
+      # pushed: build them here, with the same command and GOTOOLCHAIN=local,
+      # so a compile break or a go directive above the toolchain
+      # setup-go installed turns the PULL REQUEST red.
+      - name: Build the deploy tools
+        run: |
+          go -C tools/pagespublish tool -n github.com/go-fleettools/fleettools/cmd/pagespublish
+          go -C tools/pagesbuild tool -n github.com/go-fleettools/fleettools/cmd/pagesbuild
+
       - name: Install Hugo ${{ env.HUGO_VERSION }}
         run: |
           curl -fsSL -o /tmp/hugo.tar.gz \
