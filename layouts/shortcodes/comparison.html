@@ -1,17 +1,11 @@
 {{- /* Renders data/comparison.yaml: one table per group, projects as columns.
-       Every cell links its source and shows the day it was read. */ -}}
+       Every cell links its source and shows the day it was read.
+       Scrolling and the sticky first column come from the theme
+       (hextra-sticky-first-col, tannevaled/hextra >= v0.25.0). */ -}}
 {{- $d := hugo.Data.comparison -}}
-{{- /* The first column (the row label) stays visible while the table scrolls
-       sideways on a narrow screen. Opaque background so cells slide under it. */ -}}
-<style>
-.cmp-scroll { overflow-x: auto; max-width: 100%; }
-.cmp-scroll > table th[scope="row"] { position: sticky; left: 0; background: #fff; z-index: 1; }
-html.dark .cmp-scroll > table th[scope="row"] { background: #111; }
-</style>
 {{- range $g := $d.groups }}
 <h2 id="{{ $g.id }}">{{ $g.title }}</h2>
-<div class="cmp-scroll">
-<table>
+<table class="hextra-sticky-first-col">
   <thead>
     <tr>
       <th></th>
@@ -33,5 +27,4 @@ html.dark .cmp-scroll > table th[scope="row"] { background: #111; }
     {{- end }}
   </tbody>
 </table>
-</div>
 {{- end }}
