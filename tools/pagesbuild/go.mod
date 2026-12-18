@@ -1,6 +1,6 @@
 module github.com/go-tex/docs/tools/pagesbuild
 
-go 1.27.4
+go 1.99.0
 
 tool github.com/go-fleettools/fleettools/cmd/pagesbuild
 
