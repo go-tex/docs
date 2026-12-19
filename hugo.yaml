@@ -20,7 +20,7 @@ title: "go-tex"
 # themes/hextra is the tannevaled/hextra fork, pinned at a release tag as a
 # submodule: upstream Hextra plus opt-in features (partial menu items, combos,
 # related-sites menu, page subtitle and history, darkreaderLock). The page is
-# responsive full width by default (tannevaled/hextra#41; params.page.width
+# responsive full width by default (tannevaled/hextra v0.25.0, #41; params.page.width
 # normal|wide is the opt-out, deliberately not set here).
 theme: hextra
 
