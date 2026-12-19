@@ -22,7 +22,9 @@ title: "go-tex"
 # related-sites menu, page subtitle and history, darkreaderLock). The page is
 # responsive full width by default (tannevaled/hextra v0.25.0, #41; params.page.width
 # normal|wide is the opt-out, deliberately not set here). v0.25.1 puts "On this
-# page" after the title and keeps badge rows at the prose width.
+# page" after the title and keeps badge rows at the prose width. v0.25.2 adds
+# `toc: inline` (used by the comparison page: no sidebar column, the table gets
+# the width; the edit link and tags stay at the foot of the article).
 theme: hextra
 
 defaultContentLanguage: en

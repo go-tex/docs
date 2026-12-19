@@ -1,11 +1,18 @@
-{{- /* Renders data/comparison.yaml: one table per group, projects as columns.
+{{- /* Renders ONE group of data/comparison.yaml as a table, projects as columns:
+       {{< comparison group="reference" >}}
+       The group's heading is written in the page as Markdown (## Title {#id}), not
+       here: Hugo builds the contents list from Markdown headings, and an <h2> emitted
+       by a shortcode never reaches it. An unknown group id fails the build.
        Every cell links its source and shows the day it was read.
        Scrolling and the sticky first column come from the theme
        (hextra-sticky-first-col, tannevaled/hextra >= v0.25.0). */ -}}
 {{- $d := hugo.Data.comparison -}}
+{{- $id := .Get "group" -}}
+{{- $found := false -}}
 {{- range $g := $d.groups }}
-<h2 id="{{ $g.id }}">{{ $g.title }}</h2>
-<table class="hextra-sticky-first-col">
+{{- if eq $g.id $id }}
+{{- $found = true }}
+<table class="hextra-sticky-first-col" aria-label="{{ $g.title }}">
   <thead>
     <tr>
       <th></th>
@@ -28,3 +35,5 @@
   </tbody>
 </table>
 {{- end }}
+{{- end }}
+{{- if not $found }}{{ errorf "comparison shortcode: unknown group %q at %s" $id .Position }}{{ end }}
