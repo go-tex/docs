@@ -73,6 +73,52 @@ func TestUnlinkedContentPage(t *testing.T) {
 	}
 }
 
+// What cannot be read is an error, never an empty (passing) answer.
+func TestUnreadable(t *testing.T) {
+	// An unreadable directory below the root reaches the walk callback with a
+	// real entry and an error, so the guard is asserted, not crashed into.
+	for _, where := range []string{"site", "content"} {
+		t.Run(where+" subdirectory unreadable", func(t *testing.T) {
+			repo, site := t.TempDir(), t.TempDir()
+			write(t, repo, "content/en/a.md", "x")
+			write(t, site, "index.html", link(Prefix+"content/en/a.md"))
+			dir := filepath.Join(site, "sub")
+			if where == "content" {
+				dir = filepath.Join(repo, "content", "sub")
+			}
+			if err := os.MkdirAll(dir, 0o755); err != nil {
+				t.Fatal(err)
+			}
+			if err := os.Chmod(dir, 0); err != nil {
+				t.Fatal(err)
+			}
+			defer os.Chmod(dir, 0o755)
+			if _, err := os.ReadDir(dir); err == nil {
+				t.Skip("file permissions are not enforced here (running as root?)")
+			}
+			if got, err := Problems(site, repo); err == nil {
+				t.Fatalf("no error, got %q", got)
+			}
+		})
+	}
+	t.Run("page unreadable", func(t *testing.T) {
+		repo, site := t.TempDir(), t.TempDir()
+		write(t, repo, "content/en/a.md", "x")
+		write(t, site, "index.html", link(Prefix+"content/en/a.md"))
+		p := filepath.Join(site, "index.html")
+		if err := os.Chmod(p, 0); err != nil {
+			t.Fatal(err)
+		}
+		defer os.Chmod(p, 0o644)
+		if _, err := os.ReadFile(p); err == nil {
+			t.Skip("file permissions are not enforced here (running as root?)")
+		}
+		if got, err := Problems(site, repo); err == nil {
+			t.Fatalf("no error, got %q", got)
+		}
+	})
+}
+
 // build runs hugo on the real site, with extra environment, into a fresh dir.
 func build(t *testing.T, env ...string) (site, repo string) {
 	t.Helper()
