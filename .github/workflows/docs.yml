@@ -67,6 +67,11 @@ jobs:
           sudo tar -xzf /tmp/hugo.tar.gz -C /usr/local/bin hugo
           hugo version
 
+      # Every "Edit this page" link of the built site must point at a file of
+      # this repository (it needs Hugo, hence after the install).
+      - name: Check the edit links
+        run: go -C tools/editcheck test -count=1 ./...
+
       - name: Version
         id: version
         run: |
