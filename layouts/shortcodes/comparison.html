@@ -1,10 +1,11 @@
 {{- /* Renders data/comparison.yaml: one table per group, projects as columns.
-       Every cell links its source and shows the day it was read. */ -}}
+       Every cell links its source and shows the day it was read.
+       Scrolling and the sticky first column come from the theme
+       (hextra-sticky-first-col, tannevaled/hextra >= v0.25.0). */ -}}
 {{- $d := hugo.Data.comparison -}}
 {{- range $g := $d.groups }}
 <h2 id="{{ $g.id }}">{{ $g.title }}</h2>
-<div class="hx-overflow-x-auto">
-<table>
+<table class="hextra-sticky-first-col">
   <thead>
     <tr>
       <th></th>
@@ -26,5 +27,4 @@
     {{- end }}
   </tbody>
 </table>
-</div>
 {{- end }}
