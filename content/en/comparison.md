@@ -1,6 +1,7 @@
 ---
 title: "Comparison with other projects"
 weight: 36
+toc: inline
 ---
 
 # Comparison with other projects {#comparison}
@@ -14,7 +15,29 @@ The facts about go-tex come from [`go-tex/engine`](https://github.com/go-tex/eng
 at its latest release. Its limits are stated in the same table, and the
 gaps it states are quoted from its README.
 
-{{< comparison >}}
+## Reference engines {#reference}
+
+{{< comparison group="reference" >}}
+
+## Reimplementations and ports {#ports}
+
+{{< comparison group="ports" >}}
+
+## LaTeX converters (not TeX engines) {#converters}
+
+{{< comparison group="converters" >}}
+
+## TeX compiled or translated for the browser {#browser}
+
+{{< comparison group="browser" >}}
+
+## Math only {#math}
+
+{{< comparison group="math" >}}
+
+## Typesetters that are not TeX {#nontex}
+
+{{< comparison group="nontex" >}}
 
 ## How this page is kept {#maintenance}
 
