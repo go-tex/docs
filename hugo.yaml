@@ -27,6 +27,12 @@ title: "go-tex"
 # the width; the edit link and tags stay at the foot of the article).
 theme: hextra
 
+# ⛔ No taxonomy pages (/tags/, /categories/ and their terms): no page of this
+# site uses tags, and a generated page has no source file, so the theme's
+# "Edit this page" link on it would point at the bare editURL base. Decision: such
+# pages do not exist; tools/editcheck fails if one reappears with a link.
+disableKinds: [taxonomy, term]
+
 defaultContentLanguage: en
 defaultContentLanguageInSubdir: false
 
@@ -87,4 +93,6 @@ params:
     displayPoweredBy: false
   editURL:
     enable: true
-    base: "https://github.com/go-tex/edit/main/content/en"
+    # The theme appends the language directory (en/) and the file path to this
+    # base, so it ends at /content, not /content/en. Checked by tools/editcheck.
+    base: "https://github.com/go-tex/docs/edit/main/content"

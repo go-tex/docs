@@ -7,6 +7,7 @@ import (
 	"net/url"
 	"os"
 	"regexp"
+	"strconv"
 	"strings"
 	"testing"
 	"time"
@@ -122,18 +123,39 @@ func problems(f file, today time.Time) []string {
 var (
 	headingRE = regexp.MustCompile(`(?m)^##\s+(.+?)\s+\{#([A-Za-z0-9_-]+)\}\s*$`)
 	callRE    = regexp.MustCompile(`\{\{<\s*comparison\s+group="([^"]+)"\s*>\}\}`)
+	commentRE = regexp.MustCompile(`(?s)<!--.*?-->`)
 )
 
 // pageProblems checks the Markdown page against the groups of f: every group
 // needs a heading "## Title {#id}" with the same title and id, followed by its
 // own {{< comparison group="id" >}} call before the next heading, so a group
 // added to the data can never be missing from the page.
+//
+// A group's body runs to the next heading of level 1 or 2, so a "###"
+// subheading inside it is allowed to carry the call. A call inside an HTML
+// comment is refused (Hugo renders nothing for it, so it would pass as present
+// while the table is missing), and so is a group called twice.
 func pageProblems(f file, md string) []string {
 	var out []string
+	for _, c := range commentRE.FindAllString(md, -1) {
+		if callRE.MatchString(c) {
+			out = append(out, "a comparison call is inside an HTML comment: "+strings.TrimSpace(c))
+		}
+	}
+	md = commentRE.ReplaceAllString(md, "")
+	calls := map[string]int{}
+	for _, m := range callRE.FindAllStringSubmatch(md, -1) {
+		calls[m[1]]++
+	}
+	for _, g := range f.Groups {
+		if calls[g.ID] > 1 {
+			out = append(out, "group "+g.ID+": called "+strconv.Itoa(calls[g.ID])+" times on the page")
+		}
+	}
 	heads := headingRE.FindAllStringSubmatchIndex(md, -1)
 	titleOf := map[string]string{}
 	bodyOf := map[string]string{}
-	allHeads := regexp.MustCompile(`(?m)^#{1,6}\s`).FindAllStringIndex(md, -1)
+	allHeads := regexp.MustCompile(`(?m)^#{1,2}\s`).FindAllStringIndex(md, -1)
 	for _, h := range heads {
 		id := md[h[4]:h[5]]
 		titleOf[id] = md[h[2]:h[3]]
@@ -195,6 +217,14 @@ groups: [{id: g, title: Group G, projects: []}, {id: h, title: Group H, projects
 	if got := pageProblems(f, good); len(got) != 0 {
 		t.Fatalf("refused a good page: %v", got)
 	}
+	for name, md := range map[string]string{
+		"call under a ### subheading": strings.Replace(good, "{{< comparison group=\"h\" >}}", "### Details\n\n{{< comparison group=\"h\" >}}", 1),
+		"comment elsewhere":           good + "\n<!-- a note -->\n",
+	} {
+		if got := pageProblems(f, md); len(got) != 0 {
+			t.Errorf("%s: refused a good page: %v", name, got)
+		}
+	}
 	cases := []struct{ name, md string }{
 		{"group missing from the page", "## Group G {#g}\n\n{{< comparison group=\"g\" >}}\n"},
 		{"title differs", strings.Replace(good, "Group H", "Group X", 1)},
@@ -202,6 +232,9 @@ groups: [{id: g, title: Group G, projects: []}, {id: h, title: Group H, projects
 		{"heading without a call", strings.Replace(good, "{{< comparison group=\"h\" >}}", "", 1)},
 		{"call for another group", strings.Replace(good, "group=\"h\"", "group=\"g\"", 1)},
 		{"call placed under the next heading", "## Group G {#g}\n\n## Group H {#h}\n\n{{< comparison group=\"g\" >}}\n{{< comparison group=\"h\" >}}\n"},
+		{"call twice", strings.Replace(good, "## Group H", "{{< comparison group=\"g\" >}}\n\n## Group H", 1)},
+		{"call only in an HTML comment", strings.Replace(good, "{{< comparison group=\"h\" >}}", "<!-- {{< comparison group=\"h\" >}} -->", 1)},
+		{"commented duplicate", good + "\n<!--\n{{< comparison group=\"h\" >}}\n-->\n"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
