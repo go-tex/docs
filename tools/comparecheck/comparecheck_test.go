@@ -6,6 +6,7 @@ package comparecheck
 import (
 	"net/url"
 	"os"
+	"regexp"
 	"strings"
 	"testing"
 	"time"
@@ -118,10 +119,96 @@ func problems(f file, today time.Time) []string {
 	return out
 }
 
+var (
+	headingRE = regexp.MustCompile(`(?m)^##\s+(.+?)\s+\{#([A-Za-z0-9_-]+)\}\s*$`)
+	callRE    = regexp.MustCompile(`\{\{<\s*comparison\s+group="([^"]+)"\s*>\}\}`)
+)
+
+// pageProblems checks the Markdown page against the groups of f: every group
+// needs a heading "## Title {#id}" with the same title and id, followed by its
+// own {{< comparison group="id" >}} call before the next heading, so a group
+// added to the data can never be missing from the page.
+func pageProblems(f file, md string) []string {
+	var out []string
+	heads := headingRE.FindAllStringSubmatchIndex(md, -1)
+	titleOf := map[string]string{}
+	bodyOf := map[string]string{}
+	allHeads := regexp.MustCompile(`(?m)^#{1,6}\s`).FindAllStringIndex(md, -1)
+	for _, h := range heads {
+		id := md[h[4]:h[5]]
+		titleOf[id] = md[h[2]:h[3]]
+		end := len(md)
+		for _, a := range allHeads {
+			if a[0] > h[1] {
+				end = a[0]
+				break
+			}
+		}
+		bodyOf[id] = md[h[1]:end]
+	}
+	for _, g := range f.Groups {
+		title, ok := titleOf[g.ID]
+		if !ok {
+			out = append(out, "group "+g.ID+": no heading with {#"+g.ID+"} on the page")
+			continue
+		}
+		if title != g.Title {
+			out = append(out, "group "+g.ID+": heading is \""+title+"\", data title is \""+g.Title+"\"")
+		}
+		found := false
+		for _, m := range callRE.FindAllStringSubmatch(bodyOf[g.ID], -1) {
+			if m[1] == g.ID {
+				found = true
+			}
+		}
+		if !found {
+			out = append(out, "group "+g.ID+": no {{< comparison group=\""+g.ID+"\" >}} under its heading")
+		}
+	}
+	return out
+}
+
 func TestComparisonData(t *testing.T) {
 	f := load(t, "../../data/comparison.yaml")
 	for _, p := range problems(f, time.Now().AddDate(0, 0, 1)) {
 		t.Error(p)
+	}
+}
+
+func TestComparisonPage(t *testing.T) {
+	f := load(t, "../../data/comparison.yaml")
+	md, err := os.ReadFile("../../content/en/comparison.md")
+	if err != nil {
+		t.Fatal(err)
+	}
+	for _, p := range pageProblems(f, string(md)) {
+		t.Error(p)
+	}
+}
+
+func TestPageProblemsRefuses(t *testing.T) {
+	f := parse(t, []byte(`
+rows: [{key: a, label: A}]
+groups: [{id: g, title: Group G, projects: []}, {id: h, title: Group H, projects: []}]
+`))
+	const good = "## Group G {#g}\n\n{{< comparison group=\"g\" >}}\n\n## Group H {#h}\n\n{{< comparison group=\"h\" >}}\n"
+	if got := pageProblems(f, good); len(got) != 0 {
+		t.Fatalf("refused a good page: %v", got)
+	}
+	cases := []struct{ name, md string }{
+		{"group missing from the page", "## Group G {#g}\n\n{{< comparison group=\"g\" >}}\n"},
+		{"title differs", strings.Replace(good, "Group H", "Group X", 1)},
+		{"id differs", strings.Replace(good, "{#h}", "{#hh}", 1)},
+		{"heading without a call", strings.Replace(good, "{{< comparison group=\"h\" >}}", "", 1)},
+		{"call for another group", strings.Replace(good, "group=\"h\"", "group=\"g\"", 1)},
+		{"call placed under the next heading", "## Group G {#g}\n\n## Group H {#h}\n\n{{< comparison group=\"g\" >}}\n{{< comparison group=\"h\" >}}\n"},
+	}
+	for _, c := range cases {
+		t.Run(c.name, func(t *testing.T) {
+			if len(pageProblems(f, c.md)) == 0 {
+				t.Fatal("accepted a bad page")
+			}
+		})
 	}
 }
 
