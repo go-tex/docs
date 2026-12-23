@@ -24,7 +24,8 @@ title: "go-tex"
 # normal|wide is the opt-out, deliberately not set here). v0.25.1 puts "On this
 # page" after the title and keeps badge rows at the prose width. v0.25.2 adds
 # `toc: inline` (used by the comparison page: no sidebar column, the table gets
-# the width; the edit link and tags stay at the foot of the article).
+# the width; the edit link and tags stay at the foot of the article). v0.25.4
+# shows that foot on every page below 1536 px, where the right-hand rail is hidden.
 theme: hextra
 
 # ⛔ No taxonomy pages (/tags/, /categories/ and their terms): no page of this
