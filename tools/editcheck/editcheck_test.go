@@ -119,8 +119,18 @@ func TestUnreadable(t *testing.T) {
 	})
 }
 
-// build runs hugo on the real site, with extra environment, into a fresh dir.
-func build(t *testing.T, env ...string) (site, repo string) {
+// build runs hugo on the real site into a fresh dir.
+func build(t *testing.T) (site, repo string) {
+	t.Helper()
+	site, repo, out, err := runHugo(t)
+	if err != nil {
+		t.Fatalf("hugo: %v\n%s", err, out)
+	}
+	return site, repo
+}
+
+// runHugo is build with extra environment, leaving the verdict to the caller.
+func runHugo(t *testing.T, env ...string) (site, repo string, out []byte, err error) {
 	t.Helper()
 	hugo, err := exec.LookPath("hugo")
 	if err != nil {
@@ -131,12 +141,10 @@ func build(t *testing.T, env ...string) (site, repo string) {
 		t.Fatal(err)
 	}
 	site = t.TempDir()
-	cmd := exec.Command(hugo, "--source", repo, "--destination", site, "--quiet")
+	cmd := exec.Command(hugo, "--source", repo, "--destination", site)
 	cmd.Env = append(os.Environ(), env...)
-	if out, err := cmd.CombinedOutput(); err != nil {
-		t.Fatalf("hugo: %v\n%s", err, out)
-	}
-	return site, repo
+	out, err = cmd.CombinedOutput()
+	return site, repo, out, err
 }
 
 // TestBuiltSite is the check itself: every edit link of the real site points
@@ -154,13 +162,14 @@ func TestBuiltSite(t *testing.T) {
 
 // TestBuiltSiteOldBase is the break check kept permanently: the base this site
 // had before (no repository name, language directory included) must be refused.
+// Since hextra v0.27.0 the theme refuses it at build time; any other build
+// failure is not that refusal.
 func TestBuiltSiteOldBase(t *testing.T) {
-	site, repo := build(t, "HUGO_PARAMS_EDITURL_BASE=https://github.com/go-tex/edit/main/content/en")
-	got, err := Problems(site, repo)
-	if err != nil {
-		t.Fatal(err)
-	}
-	if len(got) == 0 {
+	_, _, out, err := runHugo(t, "HUGO_PARAMS_EDITURL_BASE=https://github.com/go-tex/edit/main/content/en")
+	if err == nil {
 		t.Fatal("the old edit base was accepted")
+	}
+	if !strings.Contains(string(out), "has no repository name") {
+		t.Fatalf("hugo failed for another reason: %v\n%s", err, out)
 	}
 }
