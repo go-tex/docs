@@ -145,6 +145,41 @@ TeXLive and no server.
   2407.19892, from 28 to 31 pages (reference 34).
 - **In the browser.** A self-contained `js/wasm` build renders real LaTeX classes
   client-side — no TeXLive, no server.
+- **The document's structure, as events.** `Options.Structure` takes a
+  `StructureSink` and hands it headings, captions and citations as the engine sees
+  them after macro expansion. (v0.337.0) See [below](#structure).
+
+## Reading a document's structure {#structure}
+
+A converter or an outline view needs to know which headings, captions and
+citations a document has. Reading the source for `\section` misses a heading that
+the document reaches through its own macro. Since v0.337.0 the engine reports them
+itself, while it compiles:
+
+```go
+type outline struct{ evs []engine.StructureEvent }
+
+func (o *outline) Structure(ev engine.StructureEvent) { o.evs = append(o.evs, ev) }
+
+var o outline
+_, err := engine.CompileToPDF(src, engine.Options{Structure: &o}, io.Discard)
+```
+
+| Event | Raised by | Fields set |
+|---|---|---|
+| `StructHeading` | `\part` … `\subparagraph` when they reach the table of contents, and any `\addcontentsline{toc}` | `Level` (-1 part, 0 chapter, 1 section … 5 subparagraph), `Number`, `Text` |
+| `StructCaption` | a float's `\caption` | `Float` (`figure`, `table`, `subfigure`, `algorithm`, any `\newfloat`), `Number`, `Text` |
+| `StructCite` | `\cite`, `\citeauthor`, `\nocite`, and natbib's `\citep`, `\citet`, `\citenum` | `Keys`, and `Nocite` for `\nocite` |
+
+- **Delivery.** Events arrive in document order, once, from the final pass only,
+  when typesetting succeeds. The PDF is written afterwards, so a writer error can
+  still follow a delivered stream. With `NewDocument`, which runs one pass, events
+  arrive as they happen.
+- **Limit.** The buffer is capped at 32 MiB. A document that loops over citations
+  fails with a `capacity exceeded` error and delivers nothing.
+- **Not reported yet.** A `\section*` that the class does not list in its contents
+  (`amsart` lists them, `article` does not), a `\cite` inside maths, the captions of
+  listings, paragraphs, lists, maths and labels.
 
 ## Pipeline stages {#pipeline-stages}
 
