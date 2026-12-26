@@ -162,24 +162,30 @@ type outline struct{ evs []engine.StructureEvent }
 func (o *outline) Structure(ev engine.StructureEvent) { o.evs = append(o.evs, ev) }
 
 var o outline
+// src is the document's LaTeX source, a []byte.
 _, err := engine.CompileToPDF(src, engine.Options{Structure: &o}, io.Discard)
 ```
 
 | Event | Raised by | Fields set |
 |---|---|---|
-| `StructHeading` | `\part` … `\subparagraph` when they reach the table of contents, and any `\addcontentsline{toc}` | `Level` (-1 part, 0 chapter, 1 section … 5 subparagraph), `Number`, `Text` |
-| `StructCaption` | a float's `\caption` | `Float` (`figure`, `table`, `subfigure`, `algorithm`, any `\newfloat`), `Number`, `Text` |
+| `StructHeading` | a numbered `\part` … `\subparagraph`, and an `\addcontentsline{toc}` that names one of those levels | `Level` (-1 part, 0 chapter, 1 section … 5 subparagraph), `Number`, `Text` (the short title when the command has one) |
+| `StructCaption` | a float's `\caption`, not `\caption*` | `Float` (`figure`, `table`, `subfigure`, `algorithm`, any `\newfloat`), `Number`, `Text` |
 | `StructCite` | `\cite`, `\citeauthor`, `\nocite`, and natbib's `\citep`, `\citet`, `\citenum` | `Keys`, and `Nocite` for `\nocite` |
 
 - **Delivery.** Events arrive in document order, once, from the final pass only,
   when typesetting succeeds. The PDF is written afterwards, so a writer error can
-  still follow a delivered stream. With `NewDocument`, which runs one pass, events
-  arrive as they happen.
+  still follow a delivered stream. `NewDocument` runs one pass of plain TeX, where
+  `\section` is not defined, and its events arrive as they happen.
 - **Limit.** The buffer is capped at 32 MiB. A document that loops over citations
   fails with a `capacity exceeded` error and delivers nothing.
-- **Not reported yet.** A `\section*` that the class does not list in its contents
-  (`amsart` lists them, `article` does not), a `\cite` inside maths, the captions of
-  listings, paragraphs, lists, maths and labels.
+- **Unnumbered headings.** In `article`, `report` and `book`, a `\section*` on its
+  own is not reported, nor is a heading deeper than `secnumdepth`: with the defaults that is
+  `\paragraph` in `article` and `\subsubsection` in `report` and `book`, and a
+  document that sets `secnumdepth` to 0 reports no section at all, without an
+  error. `amsart` does report its `\section*`.
+- **Not reported yet.** An `\addcontentsline{toc}` under any other name (such as
+  `appendix`), a `\cite` inside maths, the captions of listings, paragraphs of
+  text, lists, maths and labels.
 
 ## Pipeline stages {#pipeline-stages}
 
