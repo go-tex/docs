@@ -153,8 +153,8 @@ TeXLive and no server.
   [below](#limits).
 - **A column switch inside a box no longer crashes the compile.** `\twocolumn`
   or `\onecolumn` inside a minipage or another box, as in
-  `\twocolumn[{\maketitle …}]`, could panic with a slice out of range, and a
-  `figure*` inside a minipage lost its content. (v0.337.1)
+  `\twocolumn[{\maketitle …}]`, could panic with a slice out of range, and, in a
+  two-column document, a `figure*` inside a minipage lost its content. (v0.337.1)
 
 ## Reading a document's structure {#structure}
 
