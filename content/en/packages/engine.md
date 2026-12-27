@@ -148,6 +148,13 @@ TeXLive and no server.
 - **The document's structure, as events.** `Options.Structure` takes a
   `StructureSink` and hands it headings, captions and citations as the engine sees
   them after macro expansion. (v0.337.0) See [below](#structure).
+- **A deadline, and ceilings on runaway documents.** `Options.Context` stops
+  macro expansion when your context is done. (v0.338.0) See
+  [below](#limits).
+- **A column switch inside a box no longer crashes the compile.** `\twocolumn`
+  or `\onecolumn` inside a minipage or another box, as in
+  `\twocolumn[{\maketitle …}]`, could panic with a slice out of range, and, in a
+  two-column document, a `figure*` inside a minipage lost its content. (v0.337.1)
 
 ## Reading a document's structure {#structure}
 
@@ -186,6 +193,68 @@ _, err := engine.CompileToPDF(src, engine.Options{Structure: &o}, io.Discard)
 - **Not reported yet.** An `\addcontentsline{toc}` under any other name (such as
   `appendix`), a `\cite` inside maths, the captions of listings, paragraphs of
   text, lists, maths and labels.
+
+## Time limits and untrusted input {#limits}
+
+A `.tex` file is a program: it can loop, or grow until memory runs out. If you
+compile documents you did not write, give each compile a deadline through
+`Options.Context` (since v0.338.0):
+
+```go
+func render(ctx context.Context, src []byte) ([]byte, error) {
+	ctx, cancel := context.WithTimeout(ctx, 10*time.Second)
+	defer cancel()
+
+	var pdf bytes.Buffer
+	if _, err := engine.CompileToPDF(src, engine.Options{Context: ctx}, &pdf); err != nil {
+		return nil, err // drop whatever reached the buffer
+	}
+	return pdf.Bytes(), nil
+}
+```
+
+When the deadline passes during macro expansion, the `Compile` functions return
+an error that wraps `ctx.Err()`, so
+`errors.Is(err, context.DeadlineExceeded)` is true. This also holds with
+`Lenient: true`: you get the error, not a partial document. A stop of this kind
+is not reported as a runaway (`Diagnostics.Runaway` stays false). The engine
+starts no goroutine for it. A nil `Context` means no deadline.
+
+{{< callout type="warning" >}}
+**The deadline does not bound the whole compile.** The engine checks the context
+only while it expands macros, every 4096 tokens read back from pending lists
+(macro bodies, and tokens put back). Line breaking, font and image loading and
+rendering run to their end once begun. If the deadline passes after expansion has
+finished, the compile can succeed. It is not a memory limit either. If you need a
+hard bound on time or memory, run the compile in a separate process with limits
+set by the operating system.
+{{< /callout >}}
+
+The engine also stops some runaway documents by itself, with or without a
+context:
+
+- **Token churn.** A loop can take few expansion steps and still replay a very
+  long text on every turn. The engine now counts the tokens read back from
+  pending lists since it last read a source token. The ceiling is 50 times
+  `NoProgressLimit`: 100 million tokens by default, 1 billion with
+  `NoProgressLimitHeavy`. A strict compile fails with
+  `ceiling reached: token churn`; a lenient one stops expanding and renders what
+  it has, as for the other runaway ceilings. `Diagnostics.ChurnPeak` gives the
+  longest such run, and the `gotex` command prints it with the other two counters
+  when `GOTEX_TRACE` is set.
+- **Files that read themselves.** As in TeX Live (`max_in_open = 15`), at most 15
+  input levels can be open at once, the main document included: 14 nested
+  `\input` files work, a 15th does not. Opening a 16th level
+  fails with `capacity exceeded: text input levels=15`, in lenient mode too.
+
+Also since v0.338.0, `\input` inside a table cell reads its file in that cell.
+Before, the files were read after the table, in reverse order.
+
+Known gaps, listed in
+[engine#1118](https://github.com/go-tex/engine/issues/1118): a `.bib` entry that
+contains `\bibliography` for its own file includes itself without end, so only a
+deadline stops it, and memory keeps growing until then; and `\input` inside
+`\edef` does not read the whole file into the definition.
 
 ## Pipeline stages {#pipeline-stages}
 
@@ -529,7 +598,7 @@ full TeXLive parity.
 go get github.com/go-tex/engine
 ```
 
-Requires Go 1.26.4 or newer. `CGO_ENABLED=0`, `go vet` clean, CI green across
+Requires Go 1.27.4 or newer. `CGO_ENABLED=0`, `go vet` clean, CI green across
 three 64-bit arches under QEMU (`riscv64`/`ppc64le`/`s390x`) plus macOS, Linux
 and Windows, and both `js/wasm` and `wasip1/wasm`.
 
