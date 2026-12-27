@@ -154,7 +154,7 @@ TeXLive and no server.
 - **A column switch inside a box no longer crashes the compile.** `\twocolumn`
   or `\onecolumn` inside a minipage or another box, as in
   `\twocolumn[{\maketitle …}]`, could panic with a slice out of range, and a
-  `figure*` inside a minipage lost its content. (v0.338.0)
+  `figure*` inside a minipage lost its content. (v0.337.1)
 
 ## Reading a document's structure {#structure}
 
@@ -243,7 +243,8 @@ context:
   longest such run, and the `gotex` command prints it with the other two counters
   when `GOTEX_TRACE` is set.
 - **Files that read themselves.** As in TeX Live (`max_in_open = 15`), at most 15
-  input levels can be open at once, the main document included. Opening a 16th
+  input levels can be open at once, the main document included: 14 nested
+  `\input` files work, a 15th does not. Opening a 16th level
   fails with `capacity exceeded: text input levels=15`, in lenient mode too.
 
 Also since v0.338.0, `\input` inside a table cell reads its file in that cell.
